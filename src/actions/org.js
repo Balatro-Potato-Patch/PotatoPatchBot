@@ -21,11 +21,14 @@ const execute = async (interaction, client) => {
     await interaction.defer(Constants.MessageFlags.EPHEMERAL);
     const status = await checkOrg(gh.lastUsername);
     if (status === "active") {
+        if (interaction.member?.roles.includes('1528889855990563026')) // Fish and Chips Participant
+            await addUserToTeam(gh.lastUsername, "fish-and-chips");
         return interaction.createMessage({ content: "You are already in the org. You're all set!", flags: Constants.MessageFlags.EPHEMERAL });
     }
     if (!status) { // Not invited
         await inviteUser(gh.ghID);
         // HACK: Fish and Chips
+        if (interaction.member?.roles.includes('1528889855990563026')) // Fish and Chips Participant
         await addUserToTeam(gh.lastUsername, "fish-and-chips");
     }
     return interaction.createMessage({
