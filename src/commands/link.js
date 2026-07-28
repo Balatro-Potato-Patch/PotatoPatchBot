@@ -23,12 +23,12 @@ const execute = async (interaction, client) => {
     if (ghu) { // Org checks
         await interaction.defer(Constants.MessageFlags.EPHEMERAL);
         const status = await checkOrg(ghu.lastUsername);
-        if (status === "active")
+        if (status === "active") {
             // HACK: Fish and Chips
             if (interaction.member?.roles.includes('1528889855990563026')) // Fish and Chips Participant
                 await addUserToTeam(gh.lastUsername, "fish-and-chips");
             return interaction.createMessage({ content: "Your GitHub account is already linked and in the org. You're good to go!", flags: Constants.MessageFlags.EPHEMERAL });
-        else {
+        } else {
             return interaction.createMessage({
                 flags: Constants.MessageFlags.EPHEMERAL | Constants.MessageFlags.IS_COMPONENTS_V2,
                 components: [
