@@ -1,12 +1,13 @@
 import { Client, Constants } from "@projectdysnomia/dysnomia";
 import { actions, commands, loadCommands } from "./helpers/commands.js";
 import { listen } from "./server/main.js";
+import { setClient, isDev } from './helpers/perms.js';
 import { loadEnvFile } from 'node:process';
 
 try {
     loadEnvFile();
 } catch(e) { console.error("Error loading env file. If everything boots like normal you can probably ignore this") }
-["TOKEN","GH_CLIENT_ID","GH_CLIENT_SECRET","GH_PAT","GH_ORG_NAME"].forEach(v => {
+["TOKEN","GH_CLIENT_ID","GH_CLIENT_SECRET","GH_PAT","GH_ORG_NAME", "ORGANIZER_ID", "GUILD_ID"].forEach(v => {
     if (!process.env[v]) throw new Error(`Missing required ENV variable "${v}"`);
 });
 
@@ -28,6 +29,8 @@ const client = new Client(`Bot ${process.env.TOKEN}`, {
         ],
     }
 });
+
+setClient(client);
 
 
 client.on('ready', async () => {
@@ -66,7 +69,7 @@ client.on('messageCreate', async (message) => {
     if (message.author.id === client.user.id) return;
     if (!message.guildID) return;
     if (!message.member) return;
-    if (message.author.id !== "517371142508380170") return; // We love hard coded ids
+    if (!isDev(message.author.id)) return;
 
     const prefixMention = new RegExp(`^<@!?${client.user.id}>\\s+`);
 
