@@ -26,7 +26,7 @@ const execute = async (interaction, client) => {
         if (status === "active") {
             // HACK: Fish and Chips
             if (interaction.member?.roles.includes('1528889855990563026')) // Fish and Chips Participant
-                await addUserToTeam(gh.lastUsername, "fish-and-chips");
+                await addUserToTeam(ghu.lastUsername, "fish-and-chips");
             return interaction.createMessage({ content: "Your GitHub account is already linked and in the org. You're good to go!", flags: Constants.MessageFlags.EPHEMERAL });
         } else {
             return interaction.createMessage({
