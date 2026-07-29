@@ -1,7 +1,7 @@
 import { Constants } from '@projectdysnomia/dysnomia';
 import { udb } from '../helpers/data.js';
 import { getLogin } from "../server/main.js";
-import { checkOrg } from "../helpers/gh.js";
+import { checkOrg, addUserToTeam } from "../helpers/gh.js";
 
 /** @type {import('@projectdysnomia/dysnomia').ChatInputApplicationCommandStructure} */
 const metadata = {
