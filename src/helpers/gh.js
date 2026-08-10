@@ -39,9 +39,14 @@ function addUserToTeam(username, team) {
     });
 }
 
+function getPR(repo, id) { // repo is owner/repo
+    return fetchGH(`/repos/${repo}/pulls/${id}`);
+}
+
 export {
     fetchGH,
     checkOrg,
     inviteUser,
     addUserToTeam,
+    getPR,
 }

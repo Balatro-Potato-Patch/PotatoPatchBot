@@ -8,6 +8,7 @@ function isDev(id) {
 
 function isOrganizer(id) {
     if (isDev(id)) return true;
+    if (!id) throw "lmao no id"
     const guild = client.guilds.get(process.env.GUILD_ID);
     if (!guild) throw "lmao no guild"
     const mem = guild.members.get(id);
