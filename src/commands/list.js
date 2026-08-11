@@ -13,7 +13,7 @@ const metadata = {
 };
 
 function prettify(id, repo) {
-    return `[#${id.id} - ${id.title.replaceAll("]", "")}](<https://github.com/${repo}/pull/${id.id}>)${id.status === "pending" ? `(WIP by <@${id.owner}>)` : ""}`;
+    return `[#${id.id} - ${id.title.replaceAll(/([\]/[])/g, "")}](<https://github.com/${repo}/pull/${id.id}>)${id.status === "pending" ? `(WIP by <@${id.owner}>)` : ""}`;
 }
 /**
  * @param {import('@projectdysnomia/dysnomia').CommandInteraction | import('@projectdysnomia/dysnomia').ComponentInteraction} interaction
