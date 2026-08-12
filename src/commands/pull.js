@@ -35,7 +35,7 @@ const execute = async (interaction, client) => {
     const pr = await getPR(repo, id);
 
     mdb.set(event, pr.title, id+".title"); // Might as well since we fetched the pr
-    return interaction.createMessage("Pull [#"+id+"](<https://github.com/"+repo+"/pull/"+id+">) with: ```sh\ngit fetch origin "+pr.head.sha+" && git checkout "+pr.head.sha+"\n```");
+    return interaction.createMessage("Pull [#"+id+"](<https://github.com/"+repo+"/pull/"+id+">) with: ```sh\ngit fetch origin "+pr.head.sha+" && git checkout "+pr.head.sha+"\n``` or ```gh pr checkout "+id+"```");
 };
 
 export {
