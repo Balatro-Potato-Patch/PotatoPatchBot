@@ -111,7 +111,7 @@ client.on('messageCreate', async (message) => {
             }
         } catch (err) {
             e = true;
-            response = err.toString();
+            response = err.stack || err.toString();
             try {
 
                 const Linter = await (await import('eslint')).Linter;
