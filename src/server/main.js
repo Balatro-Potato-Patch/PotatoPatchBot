@@ -4,7 +4,7 @@ import { URLSearchParams } from 'node:url';
 import crypto from 'node:crypto';
 import { udb } from '../helpers/data.js';
 import { fetchJSON } from "../helpers/req.js";
-import { fetchGH } from "../helpers/gh.js";
+import { fetchGH, checkOrg, inviteUser } from "../helpers/gh.js";
 
 let CLIENT_ID = process.env.GH_CLIENT_ID;
 let CLIENT_SECRET = process.env.GH_CLIENT_SECRET;
@@ -17,10 +17,11 @@ function generateState() {
     return crypto.randomBytes(16).toString('hex');
 }
 
-function getLogin(id, name) {
+function getLogin(id, name, invite = true) {
     const state = generateState();
 
-    stateStore.set(state, { id, name, timestamp: Date.now() });
+    // TODO: store response data and use it to edit message?
+    stateStore.set(state, { id, name, timestamp: Date.now(), invite });
 
     const params = new URLSearchParams({
         client_id: CLIENT_ID,
@@ -90,11 +91,24 @@ const server = http.createServer(async (req, res) => {
             });
             stateStore.delete(state);
 
-            res.writeHead(200, { 'Content-Type': 'text/html' });
-            res.end(`
-                <h1>Authentication Successful</h1>
-                <p>Thank you ${storedData.name}. You may now close this tab.</p>
+            // TODO: specify when making url if the user should be invited to what teams
+            // Probably just make an abstraction that figures out which teams a user should have
+            // and then a webhook to wait for join to handle more
+            if (!storedData.invite || await checkOrg(userData.login) === "active") {
+                res.writeHead(200, { 'Content-Type': 'text/html' });
+                res.end(`
+                    <h1>Authentication Successful</h1>
+                    <p>Thank you ${storedData.name}. You may now close this tab.</p>
                 `);
+                return;
+            }
+            await inviteUser(userData.id);
+
+            res.writeHead(308, { Location: `https://github.com/orgs/${process.env.GH_ORG_NAME}/invitation` });
+            res.end(`
+                redirecting to https://github.com/orgs/${process.env.GH_ORG_NAME}/invitation
+            `);
+
 
         } catch (error) {
             console.error(error);

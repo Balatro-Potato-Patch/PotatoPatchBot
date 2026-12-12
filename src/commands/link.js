@@ -73,22 +73,6 @@ const execute = async (interaction, client) => {
                         }
                     ]
                 },
-                {
-                    type: Constants.ComponentTypes.TEXT_DISPLAY,
-                    content: "Once your account is linked, click the following button to join the organization."
-                },
-                {
-                    type: Constants.ComponentTypes.ACTION_ROW,
-                    components: [
-                        {
-                            type: Constants.ComponentTypes.BUTTON,
-                            style: Constants.ButtonStyles.PRIMARY,
-                            label: "Join Organization",
-                            custom_id: "org",
-                        }
-                    ]
-                },
-
             ]
         });
     }
